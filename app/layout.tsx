@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title:
@@ -120,8 +121,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <script
+        <Script
           type="application/ld+json"
+          id="person-jsonld"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
